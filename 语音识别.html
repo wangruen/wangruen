@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：王如恩 | 学号：24002120528 | 时间：2026-11-25 | 大模型：GLM
+  功能：语音识别页（ASR）—— 支持上传音频文件或浏览器 MediaRecorder 麦克风录音，
+        后端转发七牛 Qwen-Audio-3.0-ASR-Flash（qwen-audio-3.0-asr-flash），返回转写文字
+        发送与接收的数据均输出到浏览器控制台
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 | 王如恩 24002120528</title>
+  <link rel="stylesheet" href="css/wre_asr.css">
+</head>
+<body>
+  <div class="wre_page">
+    <header class="wre_header">
+      <a class="wre_back" href="index2.html">&#8592; 返回首页</a>
+      <p class="wre_badge">数据接口 · 大模型应用</p>
+      <h1 class="wre_title">语音识别</h1>
+      <p class="wre_subtitle">
+        流程：上传音频 / 麦克风录音 → 后端转发七牛 ASR 模型
+        <code class="wre_code">qwen-audio-3.0-asr-flash</code> → 返回转写文字。
+        发送与接收的数据均输出到浏览器控制台。
+      </p>
+    </header>
+
+    <!-- 录音模块 -->
+    <section class="wre_record_card">
+      <h2 class="wre_card_title">麦克风录音</h2>
+      <div class="wre_record_bar">
+        <button class="wre_record_btn" id="wre_record_btn" type="button">&#127908; 开始录音</button>
+        <span class="wre_record_time" id="wre_record_time">00:00</span>
+      </div>
+      <div class="wre_audio_wrap" id="wre_audio_wrap" hidden>
+        <audio class="wre_audio_player" id="wre_audio_player" controls></audio>
+      </div>
+      <p class="wre_record_tip" id="wre_record_tip">点击开始录音，说几句话后停止，再点击识别。</p>
+    </section>
+
+    <!-- 文件上传模块 -->
+    <section class="wre_record_card">
+      <h2 class="wre_card_title">上传音频文件</h2>
+      <input type="file" class="wre_file_input" id="wre_audio_input" accept="audio/*">
+      <p class="wre_record_tip" id="wre_upload_tip">支持 WAV / MP3 / M4A 等常见音频格式，大小不超过 8MB</p>
+    </section>
+
+    <button class="wre_asr_btn" id="wre_asr_btn" type="button" disabled>开始识别</button>
+
+    <!-- 识别结果 -->
+    <section class="wre_result_card">
+      <h2 class="wre_card_title">识别结果</h2>
+      <div class="wre_result_body" id="wre_result_body">尚未识别，请先录音或上传音频文件。</div>
+    </section>
+
+    <footer class="wre_footer">
+      <p>王如恩 24002120528 · 数据接口课程作业</p>
+    </footer>
+  </div>
+
+  <script src="js/wre_asr.js"></script>
+</body>
+</html>

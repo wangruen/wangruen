@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  姓名：王如恩 | 学号：24002120528 | 时间：2026-11-25 | 大模型：GLM
+  功能：知识库问答（RAG）—— 上传解析 doc/docx/ppt/pptx/txt 文件 → 切片入库 → 检索切片喂给大模型 → 回答
+  控制台会输出发送给大模型的数据和接收自大模型的数据（console.log）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库问答 | 王如恩 24002120528</title>
+  <link rel="stylesheet" href="css/wre_kb.css">
+</head>
+<body>
+  <div class="wre_page">
+    <header class="wre_header">
+      <a class="wre_back" href="index2.html">&#8592; 返回首页</a>
+      <p class="wre_badge">数据接口 · RAG 知识库</p>
+      <h1 class="wre_title">知识库智能问答</h1>
+      <p class="wre_subtitle">
+        流程：上传文件（doc/docx/ppt/pptx/txt）→ 解析切片入库（MySQL：wre_kb_files / wre_kb_chunks）
+        → 检索相关切片 → 连同问题发送给大模型 → 返回回答。发送与接收的数据均输出到浏览器控制台。
+      </p>
+    </header>
+
+    <!-- 知识库文件上传模块 -->
+    <section class="wre_section">
+      <h2 class="wre_section_title">知识库文件管理</h2>
+      <form class="wre_upload_bar" id="wre_upload_form">
+        <input type="file" class="wre_file_input" id="wre_file_input" accept=".doc,.docx,.ppt,.pptx,.txt">
+        <button class="wre_upload_btn" type="submit" id="wre_upload_btn">上传并解析</button>
+      </form>
+      <p class="wre_upload_tip" id="wre_upload_tip">支持 doc、docx、ppt、pptx、txt，大小不超过 8MB；同名文件会覆盖旧版本。</p>
+      <div class="wre_file_list" id="wre_file_list"></div>
+    </section>
+
+    <!-- 问答区 -->
+    <section class="wre_section">
+      <h2 class="wre_section_title">知识库问答</h2>
+      <div class="wre_kb_chat" id="wre_kb_chat">
+        <div class="wre_kb_empty" id="wre_kb_empty">
+          <p>基于已上传的知识库回答问题。试试问："中华美食街的营业时间是什么？"</p>
+        </div>
+      </div>
+      <form class="wre_ask_bar" id="wre_ask_form">
+        <input type="text" class="wre_ask_input" id="wre_ask_input" placeholder="请输入问题…" autocomplete="off">
+        <button class="wre_ask_btn" type="submit" id="wre_ask_btn">提 问</button>
+      </form>
+    </section>
+
+    <footer class="wre_footer">
+      <p>王如恩 24002120528 · 数据接口课程作业</p>
+    </footer>
+  </div>
+
+  <script src="js/wre_kb.js"></script>
+</body>
+</html>

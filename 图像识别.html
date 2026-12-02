@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  姓名：王如恩 | 学号：24002120528 | 时间：2026-11-25 | 大模型：GLM
+  功能：图像识别页 —— 上传图片（JPG/PNG/WebP），后端 base64 后发给硅基流动视觉模型
+        Qwen/Qwen3-VL-8B-Instruct，返回图片描述；发送与接收数据均输出到浏览器控制台
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图像识别 | 王如恩 24002120528</title>
+  <link rel="stylesheet" href="css/wre_vision.css">
+</head>
+<body>
+  <div class="wre_page">
+    <header class="wre_header">
+      <a class="wre_back" href="index2.html">&#8592; 返回首页</a>
+      <p class="wre_badge">数据接口 · 大模型应用</p>
+      <h1 class="wre_title">图像识别</h1>
+      <p class="wre_subtitle">
+        流程：上传图片 → 后端转 base64 → 视觉模型
+        <code class="wre_code">Qwen/Qwen3-VL-8B-Instruct</code> → 返回图片描述。
+        发送与接收的数据均输出到浏览器控制台。
+      </p>
+    </header>
+
+    <!-- 图片上传模块 -->
+    <section class="wre_upload_card">
+      <form id="wre_vision_form">
+        <input type="file" class="wre_file_input" id="wre_image_input" accept=".jpg,.jpeg,.png,.webp">
+        <div class="wre_preview_wrap" id="wre_preview_wrap" hidden>
+          <img class="wre_preview" id="wre_preview" alt="预览图">
+        </div>
+        <button class="wre_vision_btn" type="submit" id="wre_vision_btn" disabled>识别图片</button>
+      </form>
+      <p class="wre_upload_tip" id="wre_upload_tip">支持 JPG / PNG / WebP，大小不超过 8MB</p>
+    </section>
+
+    <!-- 识别结果 -->
+    <section class="wre_result_card">
+      <h2 class="wre_result_title">识别结果</h2>
+      <div class="wre_result_body" id="wre_result_body">尚未识别，请先选择一张图片。</div>
+    </section>
+
+    <footer class="wre_footer">
+      <p>王如恩 24002120528 · 数据接口课程作业</p>
+    </footer>
+  </div>
+
+  <script src="js/wre_vision.js"></script>
+</body>
+</html>

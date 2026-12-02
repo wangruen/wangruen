@@ -1,0 +1,171 @@
+/* 姓名：王如恩 | 学号：24002120528 | 时间：2026-11-25 | 大模型：GLM */
+/* 图像识别页样式：与全站一致的深色玻璃拟态风格 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #e8ecf4;
+  background: linear-gradient(135deg, #0f1830 0%, #16213e 50%, #1b2a4a 100%);
+}
+
+.wre_page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+}
+
+/* 顶部 */
+.wre_header {
+  margin-bottom: 30px;
+}
+
+.wre_back {
+  display: inline-block;
+  font-size: 13px;
+  color: #7fb3ff;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.wre_back:hover {
+  color: #a9c9ff;
+}
+
+.wre_badge {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #7fb3ff;
+  margin-bottom: 14px;
+}
+
+.wre_title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffffff 0%, #8fc3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+
+.wre_subtitle {
+  font-size: 13px;
+  color: #93a3bd;
+  line-height: 1.8;
+}
+
+.wre_code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  color: #7fe0ae;
+  background: rgba(46, 160, 100, 0.12);
+  border: 1px solid rgba(46, 160, 100, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* 上传卡片 */
+.wre_upload_card,
+.wre_result_card {
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 24px;
+}
+
+.wre_file_input {
+  width: 100%;
+  font-size: 13px;
+  color: #a9b6cc;
+  background: rgba(15, 24, 48, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.wre_file_input::file-selector-button {
+  padding: 7px 16px;
+  font-size: 13px;
+  color: #eef3fb;
+  background: rgba(95, 141, 255, 0.25);
+  border: 1px solid rgba(95, 141, 255, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+.wre_preview_wrap {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.wre_preview {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.wre_vision_btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2b4d9e, #5f8dff);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.wre_vision_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wre_upload_tip {
+  font-size: 12px;
+  color: #6f7f9a;
+  margin-top: 10px;
+}
+
+.wre_upload_tip.wre_tip_err {
+  color: #ff9c9c;
+}
+
+/* 识别结果 */
+.wre_result_title {
+  font-size: 16px;
+  color: #cfe0ff;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 3px solid #5f8dff;
+}
+
+.wre_result_body {
+  font-size: 14px;
+  color: #e2eaf6;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.wre_result_body.wre_result_err {
+  color: #ff9c9c;
+  font-size: 13px;
+}
+
+.wre_footer {
+  margin-top: 40px;
+  font-size: 13px;
+  color: #6f7f9a;
+  text-align: center;
+}
