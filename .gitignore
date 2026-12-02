@@ -3,3 +3,9 @@
 
 # IDE 共享缓存
 .trae-html-share-packages/
+
+# 所有子项目的 node_modules
+**/node_modules/
+
+# 遗留实验目录（已作废）
+Supabase项目/
