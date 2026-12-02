@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼多多商城 - 数据展示</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="logo">拼多多<em>·商城数据台</em></div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="products">商品</button>
+      <button class="tab-btn" data-tab="members">会员</button>
+      <button class="tab-btn" data-tab="orders">订单</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 商品面板 -->
+    <section id="products" class="tab-panel active">
+      <h2 class="panel-title">热销商品</h2>
+      <div id="product-grid" class="product-grid">
+        <p class="tip">正在加载商品数据...</p>
+      </div>
+    </section>
+
+    <!-- 会员面板 -->
+    <section id="members" class="tab-panel">
+      <h2 class="panel-title">会员列表</h2>
+      <div class="table-wrap">
+        <table id="member-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>昵称</th><th>手机号</th><th>城市</th>
+              <th>会员等级</th><th>积分</th><th>注册时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" class="tip">正在加载会员数据...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 订单面板 -->
+    <section id="orders" class="tab-panel">
+      <h2 class="panel-title">订单列表</h2>
+      <div class="table-wrap">
+        <table id="order-table">
+          <thead>
+            <tr>
+              <th>订单编号</th><th>会员ID</th><th>商品ID</th>
+              <th>数量</th><th>实付金额</th><th>状态</th><th>下单时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" class="tip">正在加载订单数据...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">24002120528 王如恩 · Supabase 课程作业 · 数据来源：Supabase REST API</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

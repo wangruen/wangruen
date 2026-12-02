@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- 作者：王如恩 24002120528 | 建立时间：2026-12-02 | 使用大模型：GLM-5.3-Flash | 功能名称：拼多多风格智能电商导购首页，还原实验图片红框中的商品分类导航并集成 LLM 导购聊天 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼多多风格智能导购 · 王如恩 24002120528</title>
+  <link rel="stylesheet" href="./css/wre_main.css">
+</head>
+<body>
+  <div class="wre_page">
+
+    <!-- ===== 顶部搜索条 ===== -->
+    <div class="wre_topBar">
+      <div class="wre_logo">🎯</div>
+      <div class="wre_search">
+        <span class="wre_searchHint">好物搜索</span>
+        <span class="wre_searchIcon">🔍</span>
+      </div>
+      <div class="wre_camera">📷</div>
+    </div>
+
+    <!-- ===== 频道标签（PDD 顶部 Tab） ===== -->
+    <div class="wre_channels">
+      <span class="wre_ch">推荐</span>
+      <span class="wre_ch">食品</span>
+      <span class="wre_ch">美妆</span>
+      <span class="wre_ch">百货</span>
+      <span class="wre_ch wre_ch_active">水果</span>
+      <span class="wre_ch">医药</span>
+      <span class="wre_ch">女装</span>
+    </div>
+
+    <!-- ===== 图片红框还原：商品分类导航 2 行 5 列 ===== -->
+    <div class="wre_catNav">
+      <div class="wre_catGrid" id="wre_catGrid"></div>
+    </div>
+
+    <!-- ===== 智能导购区（LLM 聊天） ===== -->
+    <div class="wre_aiBlock">
+      <div class="wre_aiHead">
+        <span class="wre_aiAvatar">🤖</span>
+        <span class="wre_aiTitle">小拼 · 智能导购</span>
+        <span class="wre_aiBadge">LLM 驱动 · 硅基流动</span>
+      </div>
+
+      <div class="wre_chatBox" id="wre_chatBox"></div>
+
+      <div class="wre_quickAsk">
+        <button class="wre_qBtn" data-q="我想给妈妈买点补气血的，有什么推荐？">🎁 给妈妈补气血</button>
+        <button class="wre_qBtn" data-q="最近想减脂，有什么食材推荐？">🥗 减脂食材推荐</button>
+        <button class="wre_qBtn" data-q="孩子要开学，买点什么零食合适？">🍭 开学零食</button>
+        <button class="wre_qBtn" data-q="周末家庭聚餐，海鲜怎么选？">🦞 家庭聚会海鲜</button>
+      </div>
+
+      <div class="wre_inputBar">
+        <textarea class="wre_input" id="wre_input" rows="2" placeholder="说说你的需求（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button class="wre_send" id="wre_sendBtn">发送</button>
+      </div>
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <div class="wre_foot">
+      LLM 应用设计实验 · 王如恩 24002120528 · deepseek-ai/DeepSeek-V4-Flash · 端口 8325
+    </div>
+  </div>
+
+  <script src="./js/wre_app.js"></script>
+</body>
+</html>

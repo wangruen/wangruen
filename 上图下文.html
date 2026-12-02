@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- 作者：王如恩 | 建立时间：2026-11-13 | 使用大模型：GLM-5.3-Flash | 功能名称：上图下文诗词卡片页——Promise.all 并发获取 poems 与 authors 数据（任务二），支持关键字搜索与按标题长度排序（任务三） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上图下文 · 诗词卡片 | 王如恩</title>
+  <style>
+    /* ===== 页面：整体布局 ===== */
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f2f5f9; margin: 0; color: #2c3e50; }
+    .wre_page { max-width: 1080px; margin: 0 auto; padding: 30px 18px 60px; }
+    header.wre_head { text-align: center; margin-bottom: 20px; }
+    header.wre_head h1 { margin: 0 0 8px; font-size: 26px; color: #12325e; }
+    header.wre_head p { margin: 0; font-size: 14px; color: #8496ab; }
+
+    /* ===== 页面：作者汇总条（数据来自 /api/authors） ===== */
+    .wre_authors { text-align: center; font-size: 14px; color: #1d6fa5; background: #e8f1fd; border: 1px solid #bcd6f5; border-radius: 8px; padding: 8px 14px; margin: 0 auto 18px; max-width: 760px; }
+
+    /* ===== 页面：搜索与排序工具条（任务三） ===== */
+    .wre_toolbar { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+    .wre_toolbar input { width: 280px; padding: 8px 14px; border: 1px solid #b9c8da; border-radius: 20px; font-size: 14px; outline: none; }
+    .wre_toolbar input:focus { border-color: #1d6fa5; }
+    .wre_toolbar button { padding: 8px 18px; border: 1px solid #1d6fa5; background: #fff; color: #1d6fa5; border-radius: 20px; font-size: 14px; cursor: pointer; }
+    .wre_toolbar button:hover { background: #1d6fa5; color: #fff; }
+    .wre_count { text-align: center; font-size: 13px; color: #8496ab; margin-bottom: 16px; }
+
+    /* ===== 页面：上图下文卡片栅格 ===== */
+    .wre_cards { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+    .wre_card { width: 240px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(18,50,94,0.10); transition: transform 0.25s; }
+    .wre_card:hover { transform: translateY(-4px); }
+    /* 上图：固定高度，超出部分裁剪，保证卡片整齐 */
+    .wre_card .wre_pic { width: 100%; height: 160px; object-fit: cover; display: block; background: #dfe7f0; }
+    /* 下文：标题 + 内容 + 作者 */
+    .wre_card .wre_text { padding: 12px 14px 16px; }
+    .wre_card .wre_title { margin: 0 0 6px; font-size: 17px; color: #12325e; }
+    .wre_card .wre_content { margin: 0 0 8px; font-size: 13px; line-height: 1.8; color: #5b6b80; }
+    .wre_card .wre_author { margin: 0; font-size: 12px; color: #7d5ba6; }
+
+    /* ===== 页面：加载/提示 ===== */
+    .wre_tip { text-align: center; color: #8496ab; font-size: 14px; padding: 30px 0; }
+    footer { text-align: center; color: #8496ab; font-size: 12px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+<div class="wre_page">
+  <header class="wre_head">
+    <h1>上图下文 · 诗词卡片</h1>
+    <p>数据来源：本地数据服务器 http://localhost:3004（/api/poems 与 /api/authors 并发获取）</p>
+  </header>
+
+  <!-- 作者汇总条：任务二第二个接口的数据渲染在这里 -->
+  <div class="wre_authors" id="wre_authors">正在获取作者列表……</div>
+
+  <!-- 任务三：搜索框 + 按标题长度排序按钮 -->
+  <div class="wre_toolbar">
+    <input type="text" id="wre_search" placeholder="输入关键字，按标题或内容筛选…">
+    <button type="button" id="wre_sort">按标题长度排序 ↑</button>
+  </div>
+  <div class="wre_count" id="wre_count"></div>
+
+  <!-- 卡片容器：JS 取回数据后动态填充 -->
+  <div class="wre_cards" id="wre_cards">
+    <div class="wre_tip" id="wre_tip">正在从本地服务器(端口3004)读取数据……</div>
+  </div>
+
+  <footer>高级网页设计 · 王如恩 · 24002120528</footer>
+</div>
+
+<script>
+  // 模块状态：缓存从服务器取回的全部诗词与排序方向（任务三的搜索/排序都在前端本地加工，不重新请求）
+  var wre_allPoems = [];      // 全部诗词（来自 /api/poems）
+  var wre_sortAsc = true;     // 排序方向：true=按标题长度升序
+
+  // 功能：根据传入的诗词数组按"上图 + 下文（标题/内容/作者）"结构渲染卡片
+  function wre_renderCards(wre_list) {
+    var wre_box = document.getElementById("wre_cards");
+    wre_box.innerHTML = "";
+    // 搜索无结果时给出提示
+    if (wre_list.length === 0) {
+      wre_box.innerHTML = '<div class="wre_tip">没有匹配的诗词，换个关键字试试～</div>';
+      return;
+    }
+    wre_list.forEach(function (wre_item) {
+      var wre_card = document.createElement("div");
+      wre_card.className = "wre_card";
+
+      var wre_img = document.createElement("img");
+      wre_img.className = "wre_pic";
+      wre_img.src = wre_item.pic;       // 图片：db.json poems 里的 pic 字段（本地服务器图片）
+      wre_img.alt = wre_item.title;
+      wre_card.appendChild(wre_img);
+
+      var wre_text = document.createElement("div");
+      wre_text.className = "wre_text";
+      wre_text.innerHTML =
+        '<h3 class="wre_title"></h3><p class="wre_content"></p><p class="wre_author"></p>';
+      // 标题/内容/作者用 textContent 写入，避免把数据当 HTML 执行
+      wre_text.querySelector(".wre_title").textContent = wre_item.title;
+      wre_text.querySelector(".wre_content").textContent = wre_item.content;
+      wre_text.querySelector(".wre_author").textContent = "作者：" + wre_item.author;
+      wre_card.appendChild(wre_text);
+
+      wre_box.appendChild(wre_card);
+    });
+  }
+
+  // 功能：任务三核心加工——先按关键字过滤（标题或内容包含），再按标题长度排序，最后渲染并更新计数
+  function wre_applyFilterSort() {
+    var wre_kw = document.getElementById("wre_search").value.trim();
+    var wre_list = wre_allPoems;
+    // 关键字过滤：标题或内容命中即保留
+    if (wre_kw) {
+      wre_list = wre_list.filter(function (wre_p) {
+        return wre_p.title.indexOf(wre_kw) !== -1 || wre_p.content.indexOf(wre_kw) !== -1;
+      });
+    }
+    // 按标题长度排序（升/降序由按钮切换）
+    wre_list = wre_list.slice().sort(function (wre_a, wre_b) {
+      return wre_sortAsc ? wre_a.title.length - wre_b.title.length
+                         : wre_b.title.length - wre_a.title.length;
+    });
+    document.getElementById("wre_count").textContent =
+      "共 " + wre_list.length + " 首" + (wre_kw ? "（关键字：" + wre_kw + "）" : "");
+    wre_renderCards(wre_list);
+  }
+
+  // 功能：用 Promise.all 并发请求 /api/poems 与 /api/authors 两个接口，取回后缓存诗词、渲染作者汇总与初始卡片（任务二）
+  function wre_loadPoems() {
+    Promise.all([
+      fetch("http://localhost:3004/api/poems").then(function (wre_res) { return wre_res.json(); }),
+      fetch("http://localhost:3004/api/authors").then(function (wre_res) { return wre_res.json(); })
+    ])
+      .then(function (wre_results) {
+        // wre_results[0] = poems 数据，wre_results[1] = authors 数据（与 Promise.all 传入顺序一致）
+        wre_allPoems = wre_results[0].poems;
+        var wre_authors = wre_results[1].authors;
+
+        // 作者汇总条：展示接口返回的作者名单与作品数
+        document.getElementById("wre_authors").textContent =
+          "本页收录 " + wre_authors.length + " 位作者：" +
+          wre_authors.map(function (wre_a) { return wre_a.name + "（" + wre_a.count + "首）"; }).join("、");
+
+        wre_applyFilterSort(); // 初始渲染全部
+      })
+      .catch(function (wre_err) {
+        // 服务器未启动或接口异常时给出可操作的提示（验收要求：不白屏）
+        document.getElementById("wre_tip").textContent =
+          "读取失败：" + wre_err.message + "（请先在 db 文件夹运行 node server.js 启动 3004 端口数据服务器）";
+      });
+  }
+
+  // 功能：绑定任务三交互——搜索框输入即过滤；排序按钮点击切换标题长度升/降序
+  function wre_bindToolbar() {
+    document.getElementById("wre_search").addEventListener("input", wre_applyFilterSort);
+    document.getElementById("wre_sort").addEventListener("click", function () {
+      wre_sortAsc = !wre_sortAsc; // 再次点击切换方向
+      this.textContent = wre_sortAsc ? "按标题长度排序 ↑" : "按标题长度排序 ↓";
+      wre_applyFilterSort();
+    });
+  }
+
+  // 功能：页面加载完成后绑定交互并请求数据
+  window.addEventListener("DOMContentLoaded", function () {
+    wre_bindToolbar();
+    wre_loadPoems();
+  });
+</script>
+</body>
+</html>

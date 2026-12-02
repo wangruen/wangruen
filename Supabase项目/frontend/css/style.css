@@ -1,0 +1,278 @@
+/* ============ 拼多多商城数据台 · 原生 CSS ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pdd-red: #e02e24;
+  --pdd-red-dark: #c3241c;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #333333;
+  --text-light: #888888;
+  --border: #e8e8e8;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ---------- 顶部导航 ---------- */
+.topbar {
+  background: var(--pdd-red);
+  color: #fff;
+  padding: 14px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(224, 46, 36, 0.35);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: normal;
+  opacity: 0.85;
+  margin-left: 6px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 8px 22px;
+  font-size: 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: var(--pdd-red);
+  border-color: #fff;
+  font-weight: bold;
+}
+
+/* ---------- 面板 ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 4%;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.panel-title {
+  font-size: 20px;
+  margin-bottom: 16px;
+  padding-left: 10px;
+  border-left: 4px solid var(--pdd-red);
+}
+
+.tip {
+  color: var(--text-light);
+  text-align: center;
+  padding: 30px 0;
+}
+
+/* ---------- 商品卡片 ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.product-thumb {
+  height: 110px;
+  background: linear-gradient(135deg, #ffd5d2, #ff8a80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: bold;
+  color: var(--pdd-red);
+}
+
+.product-info {
+  padding: 12px 14px 14px;
+}
+
+.product-name {
+  font-size: 15px;
+  line-height: 1.4;
+  height: 42px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.product-tags {
+  margin: 8px 0;
+  display: flex;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #fdeceb;
+  color: var(--pdd-red);
+}
+
+.tag.shop {
+  background: #eff6ff;
+  color: #3b82c4;
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-now {
+  color: var(--pdd-red);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.price-now small {
+  font-size: 14px;
+}
+
+.price-old {
+  color: var(--text-light);
+  font-size: 13px;
+  text-decoration: line-through;
+}
+
+.product-sales {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ---------- 表格 ---------- */
+.table-wrap {
+  background: var(--card);
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 640px;
+}
+
+thead tr {
+  background: #faf0f0;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--pdd-red-dark);
+  font-weight: bold;
+}
+
+tbody tr:hover {
+  background: #fff8f7;
+}
+
+/* 会员等级徽章 */
+.level-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.level-0 { background: #f0f0f0; color: #666; }            /* 普通会员 */
+.level-1 { background: #fff4d6; color: #b8860b; }         /* 黄金会员 */
+.level-2 { background: #e6f2ff; color: #2f74b5; }         /* 钻石会员 */
+.level-3 { background: #1f1f1f; color: #ffd700; }         /* 黑卡会员 */
+
+/* 订单状态徽章 */
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status-待付款 { background: #fff1e0; color: #c26a00; }
+.status-已付款 { background: #e0f0ff; color: #1866b3; }
+.status-拼单中 { background: #f3e8ff; color: #7a3cc3; }
+.status-已发货 { background: #e2f7e8; color: #1d8a3c; }
+.status-已完成 { background: #eeeeee; color: #555555; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 13px;
+  padding: 24px 0 30px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 560px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .price-now {
+    font-size: 18px;
+  }
+}
